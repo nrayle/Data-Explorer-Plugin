@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://plugin.powerschool.pearson.com"
+        name="CRJHS Twin Cities Dashboard Exports"
+        version="1.07"
+        description="Students, CC, PGFinalGrades, Teachers">
+
+  <!-- Needed so PowerSchool issues a Client ID / Secret -->
+  <oauth/>
+
+  <!-- Grant read access for every field used -->
+  <access_request>
+    <!-- students -->
+    <field table="students" field="student_number" access="ViewOnly"/>
+    <field table="students" field="classof" access="ViewOnly"/>
+    <field table="students" field="cumulative_gpa" access="ViewOnly"/>
+    <field table="students" field="dcid" access="ViewOnly"/>
+    <field table="students" field="id" access="ViewOnly"/>
+    <field table="students" field="dob" access="ViewOnly"/>
+    <field table="students" field="districtentrydate" access="ViewOnly"/>
+    <field table="students" field="districtentrygradelevel" access="ViewOnly"/>
+    <field table="students" field="enroll_status" access="ViewOnly"/>
+    <field table="students" field="entrydate" access="ViewOnly"/>
+    <field table="students" field="entrycode" access="ViewOnly"/>
+    <field table="students" field="exitcode" access="ViewOnly"/>
+    <field table="students" field="exitdate" access="ViewOnly"/>
+    <field table="students" field="exitcomment" access="ViewOnly"/>
+    <field table="students" field="ethnicity" access="ViewOnly"/>
+    <field table="students" field="first_name" access="ViewOnly"/>
+    <field table="students" field="last_name" access="ViewOnly"/>
+    <field table="students" field="lastfirst" access="ViewOnly"/>
+    <field table="students" field="gender" access="ViewOnly"/>
+    <field table="students" field="grade_level" access="ViewOnly"/>
+    <field table="students" field="schoolid" access="ViewOnly"/>
+    <field table="students" field="schoolentrydate" access="ViewOnly"/>
+    <field table="students" field="schoolentrygradelevel" access="ViewOnly"/>
+
+    <!-- db extension -->
+    <field table="u_def_ext_students" field="religious_pref" access="ViewOnly"/>
+    <field table="u_def_ext_students" field="studentsdcid" access="ViewOnly"/>
+
+
+    <!-- cc -->
+    <field table="cc" field="course_number" access="ViewOnly"/>
+    <field table="cc" field="dateenrolled" access="ViewOnly"/>
+    <field table="cc" field="dateleft" access="ViewOnly"/>
+    <field table="cc" field="dcid" access="ViewOnly"/>
+    <field table="cc" field="expression" access="ViewOnly"/>
+    <field table="cc" field="finalgrades" access="ViewOnly"/>
+    <field table="cc" field="id" access="ViewOnly"/>
+    <field table="cc" field="lastgradeupdate" access="ViewOnly"/>
+    <field table="cc" field="section_number" access="ViewOnly"/>
+    <field table="cc" field="sectionid" access="ViewOnly"/>
+    <field table="cc" field="studentid" access="ViewOnly"/>
+    <field table="cc" field="teacherid" access="ViewOnly"/>
+    <field table="cc" field="termid" access="ViewOnly"/>
+    <field table="cc" field="schoolid" access="ViewOnly"/>
+
+    <!-- pgfinalgrades -->
+    <field table="pgfinalgrades" field="dcid" access="ViewOnly"/>
+    <field table="pgfinalgrades" field="finalgradename" access="ViewOnly"/>
+    <field table="pgfinalgrades" field="id" access="ViewOnly"/>
+    <field table="pgfinalgrades" field="lastgradeupdate" access="ViewOnly"/>
+    <field table="pgfinalgrades" field="sectionid" access="ViewOnly"/>
+    <field table="pgfinalgrades" field="studentid" access="ViewOnly"/>
+    <field table="pgfinalgrades" field="startdate" access="ViewOnly"/>
+    <field table="pgfinalgrades" field="grade" access="ViewOnly"/>
+
+    <!-- teachers -->
+    <field table="teachers" field="dcid" access="ViewOnly"/>
+    <field table="teachers" field="first_name" access="ViewOnly"/>
+    <field table="teachers" field="id" access="ViewOnly"/>
+    <field table="teachers" field="last_name" access="ViewOnly"/>
+    <field table="teachers" field="lastfirst" access="ViewOnly"/>
+    <field table="teachers" field="status" access="ViewOnly"/>
+    <field table="teachers" field="users_dcid" access="ViewOnly"/>
+</access_request>
+  <publisher name="CRJHS">
+    <contact email="nathanrayle@cristoreytc.org"/>
+  </publisher>
+</plugin>

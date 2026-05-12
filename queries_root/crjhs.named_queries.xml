@@ -1,0 +1,225 @@
+
+<queries>
+
+  <!-- =========================
+       STUDENTS: ACTIVE ONLY
+       ========================= -->
+ <query name="org.crjhs.students_active_v5" coreTable="students" flattened="true">
+  <description>Active students (no extensions, no args)</description>
+  <columns>
+    <column column="students.student_number">Student Number</column>
+    <column column="students.classof">Grad Year</column>
+    <column column="students.cumulative_gpa">GPA</column>
+    <column column="students.dcid">Student DCID</column>
+    <column column="students.id">Student ID</column>
+    <column column="students.dob">Birthdate</column>
+    <column column="students.districtentrydate">District Entry Date</column>
+    <column column="students.districtentrygradelevel">District Entry Grade Level</column>
+    <column column="students.enroll_status">Status</column>
+    <column column="students.entrydate">Entry Date</column>
+    <column column="students.entrycode">Entry Code</column>
+    <column column="students.exitcode">Exit Code</column>
+    <column column="students.exitdate">Exit Date</column>
+    <column column="students.exitcomment">Exit Comment</column>
+    <column column="students.ethnicity">Ethnicity</column>
+    <column column="students.first_name">First Name</column>
+    <column column="students.last_name">Last Name</column>
+    <column column="students.lastfirst">Last First</column>
+    <column column="students.gender">Gender</column>
+    <column column="students.grade_level">Grade Level</column>
+    <column column="students.schoolid">School ID</column>
+    <column column="students.schoolentrydate">School Entry Date</column>
+    <column column="students.schoolentrygradelevel">School Entry Grade Level</column>
+  </columns>
+  <sql><![CDATA[
+    SELECT
+      s.student_number,
+      s.classof,
+      s.cumulative_gpa,
+      s.dcid,
+      s.id,
+      s.dob,
+      s.districtentrydate,
+      s.districtentrygradelevel,
+      s.enroll_status,
+      s.entrydate,
+      s.entrycode,
+      s.exitcode,
+      s.exitdate,
+      s.exitcomment,
+      s.ethnicity,
+      s.first_name,
+      s.last_name,
+      s.lastfirst,
+      s.gender,
+      s.grade_level,
+      s.schoolid,
+      s.schoolentrydate,
+      s.schoolentrygradelevel
+    FROM students s
+    WHERE s.enroll_status = 0
+    ORDER BY s.lastfirst
+  ]]></sql>
+</query>
+
+  <!-- =========================
+       STUDENTS: ALL
+       ========================= -->
+  <query name="org.crjhs.students_all_v5" coreTable="students" flattened="true">
+  <description>All students (no extensions, no args)</description>
+  <columns>
+    <column column="students.student_number">Student Number</column>
+    <column column="students.classof">Grad Year</column>
+    <column column="students.cumulative_gpa">GPA</column>
+    <column column="students.dcid">Student DCID</column>
+    <column column="students.id">Student ID</column>
+    <column column="students.dob">Birthdate</column>
+    <column column="students.districtentrydate">District Entry Date</column>
+    <column column="students.districtentrygradelevel">District Entry Grade Level</column>
+    <column column="students.enroll_status">Status</column>
+    <column column="students.entrydate">Entry Date</column>
+    <column column="students.entrycode">Entry Code</column>
+    <column column="students.exitcode">Exit Code</column>
+    <column column="students.exitdate">Exit Date</column>
+    <column column="students.exitcomment">Exit Comment</column>
+    <column column="students.ethnicity">Ethnicity</column>
+    <column column="students.first_name">First Name</column>
+    <column column="students.last_name">Last Name</column>
+    <column column="students.lastfirst">Last First</column>
+    <column column="students.gender">Gender</column>
+    <column column="students.grade_level">Grade Level</column>
+    <column column="students.schoolid">School ID</column>
+    <column column="students.schoolentrydate">School Entry Date</column>
+    <column column="students.schoolentrygradelevel">School Entry Grade Level</column>
+  </columns>
+  <sql><![CDATA[
+    SELECT
+      s.student_number,
+      s.classof,
+      s.cumulative_gpa,
+      s.dcid,
+      s.id,
+      s.dob,
+      s.districtentrydate,
+      s.districtentrygradelevel,
+      s.enroll_status,
+      s.entrydate,
+      s.entrycode,
+      s.exitcode,
+      s.exitdate,
+      s.exitcomment,
+      s.ethnicity,
+      s.first_name,
+      s.last_name,
+      s.lastfirst,
+      s.gender,
+      s.grade_level,
+      s.schoolid,
+      s.schoolentrydate,
+      s.schoolentrygradelevel
+    FROM students s
+    ORDER BY s.lastfirst
+  ]]></sql>
+</query>
+
+  <!-- =========================
+       CC
+       ========================= -->
+  <query name="org.crjhs.cc_full" coreTable="cc" flattened="true">
+    <description>CC enrollments</description>
+    <columns>
+      <column column="cc.course_number">Course Number</column>
+      <column column="cc.dateenrolled">Date Enrolled</column>
+      <column column="cc.dateleft">Date Left</column>
+      <column column="cc.dcid">Record DCID</column>
+      <column column="cc.expression">Expression</column>
+      <column column="cc.finalgrades">Final Grades</column>
+      <column column="cc.id">Record ID</column>
+      <column column="cc.lastgradeupdate">Last Grade Update</column>
+      <column column="cc.section_number">Section Number</column>
+      <column column="cc.sectionid">Section Id</column>
+      <column column="cc.studentid">Student Id</column>
+      <column column="cc.teacherid">Teacher ID</column>
+      <column column="cc.termid">Term ID</column>
+      <column column="cc.schoolid">School ID</column>
+    </columns>
+    <sql><![CDATA[
+      SELECT
+        cc.course_number,
+        cc.dateenrolled,
+        cc.dateleft,
+        cc.dcid,
+        cc.expression,
+        cc.finalgrades,
+        cc.id,
+        cc.lastgradeupdate,
+        cc.section_number,
+        cc.sectionid,
+        cc.studentid,
+        cc.teacherid,
+        cc.termid,
+        cc.schoolid
+      FROM cc
+      ORDER BY cc.termid, cc.course_number, cc.sectionid, cc.studentid
+    ]]></sql>
+  </query>
+
+  <!-- =========================
+       PGFINALGRADES
+       ========================= -->
+  <query name="org.crjhs.pgfinalgrades_full" coreTable="pgfinalgrades" flattened="true">
+    <description>PowerTeacher Pro final grades</description>
+    <columns>
+      <column column="pgfinalgrades.dcid">dcid</column>
+      <column column="pgfinalgrades.finalgradename">Grade Name</column>
+      <column column="pgfinalgrades.id">Grade ID</column>
+      <column column="pgfinalgrades.lastgradeupdate">Last Grade Update</column>
+      <column column="pgfinalgrades.sectionid">Section ID</column>
+      <column column="pgfinalgrades.studentid">Student ID</column>
+      <column column="pgfinalgrades.startdate">Start Date</column>
+      <column column="pgfinalgrades.grade">Grade</column>
+    </columns>
+    <sql><![CDATA[
+      SELECT
+        pg.dcid,
+        pg.finalgradename,
+        pg.id,
+        pg.lastgradeupdate,
+        pg.sectionid,
+        pg.studentid,
+        pg.startdate,
+	pg.grade
+      FROM pgfinalgrades pg
+      ORDER BY pg.studentid, pg.sectionid, pg.finalgradename
+    ]]></sql>
+  </query>
+
+  <!-- =========================
+       TEACHERS
+       ========================= -->
+  <query name="org.crjhs.teachers_full" coreTable="teachers" flattened="true">
+    <description>Teachers directory</description>
+    <columns>
+      <column column="teachers.dcid">Teacher DCID</column>
+      <column column="teachers.first_name">First Name</column>
+      <column column="teachers.id">Teacher ID</column>
+      <column column="teachers.last_name">Last Name</column>
+      <column column="teachers.lastfirst">LastFirst</column>
+      <column column="teachers.status">Status</column>
+      <column column="teachers.users_dcid">User ID</column>
+    </columns>
+    <sql><![CDATA[
+      SELECT
+        t.dcid,
+        t.first_name,
+        t.id,
+        t.last_name,
+        t.lastfirst,
+        t.status,
+        t.users_dcid
+      FROM teachers t
+      ORDER BY t.lastfirst
+    ]]></sql>
+  </query>
+
+</queries>
